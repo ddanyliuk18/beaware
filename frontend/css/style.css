@@ -1,0 +1,420 @@
+/* =========================================
+   1. CSS VARIABLES (DESIGN SYSTEM)
+   ========================================= */
+:root {
+    /* Colors */
+    --clr-darkest: #18003D;
+    --clr-dark: #37008D;
+    --clr-primary: #723EC3;
+    --clr-light-purple: #F6F0FF;
+    --clr-teal: #6FBEB2;
+    --clr-light-teal: #DEFFFA;
+    --clr-white: #FFFFFF;
+    --clr-peach: #FFCF95;
+    --clr-bg-light: #FFFAF4;
+    --clr-error: #E23772;
+    --clr-disabled: #625B6C;
+
+    /* Typography */
+    --font-primary: 'Fixel Text', system-ui, -apple-system, sans-serif;
+    
+    /* Spacing & Layout - SCALED DOWN FOR LAPTOPS */
+    --container-max-width: 1100px;
+    --spacing-md: 12px;
+    --spacing-lg: 20px;
+    --border-radius-btn: 40px;
+    --border-radius-input: 12px;
+    --border-radius-modal: 24px;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none !important;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--clr-bg-light);
+    color: var(--clr-darkest);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Typography Base - PROPORTIONALLY REDUCED */
+h1 { font-size: 60px; font-weight: 900; line-height: 1.25; }
+h2 { font-size: 48px; font-weight: 700; line-height: 1.2; }
+h3 { font-size: 36px; font-weight: 700; line-height: 1.2; }
+h4 { font-size: 24px; font-weight: 600; }
+h5 { font-size: 18px; font-weight: 500; }
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+/* =========================================
+   3. UI KIT: BUTTONS
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px; /* Reduced padding */
+    font-family: var(--font-primary);
+    font-size: 16px; /* Reduced from 18px */
+    font-weight: 600;
+    border-radius: var(--border-radius-btn);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    outline: none;
+}
+
+/* Main Button (Primary) */
+.btn-primary { background-color: var(--clr-primary); color: var(--clr-white); }
+.btn-primary:hover { background-color: var(--clr-dark); }
+.btn-primary:active { background-color: var(--clr-darkest); }
+.btn-primary:disabled, .btn-primary.disabled { background-color: var(--clr-disabled); cursor: not-allowed; opacity: 0.8; }
+
+/* Secondary Button (Outline) */
+.btn-outline { background-color: transparent; color: var(--clr-primary); border: 2px solid var(--clr-primary); }
+.btn-outline:hover { color: var(--clr-dark); border-color: var(--clr-dark); }
+.btn-outline:active { color: var(--clr-darkest); border-color: var(--clr-darkest); background-color: var(--clr-light-purple); }
+.btn-outline:disabled, .btn-outline.disabled { color: var(--clr-disabled); border-color: var(--clr-disabled); cursor: not-allowed; }
+
+/* Tertiary Button (Text Link) */
+.link-switch { color: var(--clr-primary); font-weight: 700; cursor: pointer; text-decoration: underline; transition: color 0.3s ease; }
+.link-switch:hover { color: var(--clr-dark); }
+.link-switch:active { color: var(--clr-darkest); }
+.link-switch.disabled { color: var(--clr-disabled); cursor: not-allowed; }
+
+/* Icon Buttons */
+.btn-icon, .btn-close, .btn-social {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* User Profile Circle Header Icon */
+.btn-icon {
+    background-color: var(--clr-light-purple);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    transition: background-color 0.3s ease;
+}
+.btn-icon:hover { background-color: #EBDFFF; }
+
+.btn-social {
+    background-color: var(--clr-peach);
+    border-radius: 12px;
+    padding: 10px 20px; 
+    transition: transform 0.2s ease;
+}
+.btn-social:hover { transform: translateY(-2px); }
+
+/* =========================================
+   4. UI KIT: FORMS & INPUTS
+   ========================================= */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--clr-darkest);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px; 
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-input);
+    background-color: var(--clr-white);
+    font-family: var(--font-primary);
+    font-size: 15px; 
+    color: var(--clr-darkest);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus { background-color: var(--clr-light-purple); outline: none; }
+.form-group input.is-invalid { border-color: var(--clr-error); color: var(--clr-darkest); }
+
+.error-message { color: var(--clr-error); font-size: 12px; margin-top: 4px; }
+
+/* =========================================
+   5. LAYOUT: HEADER & FOOTER
+   ========================================= */
+
+.logo, .footer-logo {
+    height: 36px; 
+    width: auto;
+}
+.user-icon {
+    height: 40px; 
+    width: auto;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    padding: 36px 0; 
+}
+
+.footer {
+    background-color: var(--clr-darkest);
+    color: var(--clr-white);
+    margin-top: 10px; 
+}
+
+.footer-links { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px; 
+    font-size: 14px; 
+}
+
+.footer-socials { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 10px; 
+}
+.social-icons {
+    display: flex;
+    gap: 16px; 
+}
+
+
+.footer-socials a {
+    display: flex;
+    align-items: center;
+}
+
+.footer-socials img {
+    width: 24px;
+    height: 24px;
+}
+
+.copyright { 
+    grid-column: 1 / -1; 
+    font-size: 12px; 
+    color: rgba(255, 255, 255, 0.7); 
+    white-space: nowrap; 
+}
+
+/* =========================================
+   6. LAYOUT: HERO SECTION
+   ========================================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px; 
+    padding-bottom: 50px;
+    gap: 32px;
+    
+    flex: 1; 
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 500px; 
+}
+
+.hero-title { margin-bottom: 20px; }
+
+.hero-subtitle {
+    font-size: 18px; 
+    margin-bottom: 32px;
+    color: var(--clr-darkest);
+}
+
+.hero-actions { display: flex; gap: 16px; }
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+.hero-image img { max-width: 100%; height: auto; }
+
+/* =========================================
+   7. LAYOUT: MODAL (POPUP)
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(24, 0, 61, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-content {
+    background-color: var(--clr-bg-light);
+    padding: 32px; 
+    border-radius: var(--border-radius-modal);
+    width: 100%;
+    max-width: 440px; 
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.btn-close { position: absolute; top: 20px; right: 20px; }
+.modal-title { margin-bottom: 20px; font-size: 32px;  }
+.social-logins { display: flex; gap: 12px; margin-bottom: 20px; }
+.social-logins .btn-social { flex: 1; }
+.auth-switch-text { font-size: 14px; color: var(--clr-disabled); }
+
+/* =========================================
+   8. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================= */
+
+/* up to 1150px */
+@media (max-width: 1150px) {
+    .container {
+        padding: 0 40px; 
+    }
+    .footer-inner {
+    
+    padding: 24px 36px ; 
+    
+    }
+    .hero { 
+        
+        padding-top: 20px; 
+        gap: 0px; 
+    }
+    .hero {
+ 
+    padding-top: 5px; 
+    padding-bottom: 5px;
+    gap: 32px;
+    
+    flex: 1; 
+}
+.header-inner {
+        padding: 20px 36px;
+    }
+}
+
+/* up to 992px*/
+@media (max-width: 992px) {
+    h1 { font-size: 48px; }
+    .header-inner {
+        padding: 16px 20px;
+    }
+    .hero { 
+        flex-direction: column; 
+        text-align: center; 
+        padding-top: 32px; 
+        gap: 40px; 
+    }
+
+    .hero-content {
+        max-width: 100%; 
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+    }
+
+    .hero-actions { 
+        justify-content: center; 
+        width: 100%;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 500px; 
+        margin: 0 auto;
+    }
+}
+
+/* up to 768px */
+@media (max-width: 768px) {
+    
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    
+    .header-inner {
+        padding: 16px 20px;
+    }
+
+    .footer-inner { 
+        flex-direction: column; 
+        gap: 22px; 
+        text-align: center; 
+    }
+
+    .footer-socials {
+        align-items: center; 
+    }
+
+    .hero-actions { 
+        flex-direction: column; 
+        width: 90%; 
+        gap: 8px;
+        align-items: center;
+    }
+    
+    .hero-actions .btn { 
+        width: 80%; 
+    }
+    
+    /* modal window */
+    .modal-content { 
+        padding: 20px 20px; 
+        margin: 16px; 
+        width: calc(100% - 32px); 
+    }
+
+    .modal-title {
+        font-size: 28px;
+    }
+}
