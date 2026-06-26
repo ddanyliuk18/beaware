@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Aware! - Workspace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="assets/img/logo.svg" alt="Be Aware! Logo" class="logo">
+            </a>
+            <button class="btn-icon">
+                <img src="assets/icons/user-icon.svg" alt="User Profile" class="user-icon">
+            </button>
+        </div>
+    </header>
+
+    <main class="container workspace-main">
+        <div class="workspace-layout">
+            
+            <div class="ws-info-col">
+                
+                <div id="view-manager" class="create">
+                    <h2 class="ws-heading">Welcome to your <br>new workspace!</h2>
+                    <p class="ws-description">This is where your team's analytics will appear. <br>To unlock trends, invite your team members</p>
+                    
+                    <div class="invite-link-wrapper">
+                        <input type="text" id="invite-link-input" class="invite-input" value="beaware.app/join/6f89b2" readonly>
+                        <button class="btn-copy" id="btn-copy-link" title="Copy link">
+                            <img src="assets/icons/link-icon.svg" alt="Copy">
+                        </button>
+                    </div>
+                </div>
+
+                <div id="view-member" class="join">
+                    <h2 class="ws-heading">You've joined [Name <br>of the Workspace]</h2>
+                    <p class="ws-description">Your daily check-ins help your manager <br>understand team well-being. Once the team <br>logs enough data, analytics will unlock here</p>
+                </div>
+
+            </div>
+
+            <div class="ws-action-col">
+                <div class="mood-card">
+                    <div class="mood-graphics top-graphics">
+                        <img src="assets/img/monster-green.png" alt="Happy Ghost" class="graphic-ghost">
+                    </div>
+                    
+                    <h3 class="mood-title">How are you feeling today?</h3>
+                    <p class="mood-subtitle">Take 30 seconds to log your current mental state</p>
+                        <a href="log-mood.html" class="btn btn-primary">Log My Mental State</a>                    
+                    <div class="mood-graphics bottom-graphics">
+                        <img src="assets/img/monster-orange.png" alt="Tired Monster" class="graphic-monster">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <img src="assets/img/logo.svg" alt="Be Aware! Logo" class="footer-logo">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="footer-socials">
+                <div class="social-icons"> 
+                    <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram"></a>
+                    <a href="#"><img src="assets/icons/facebook-footer.svg" alt="Facebook"></a>
+                </div>
+                <span class="copyright">© All rights reserved «Be Aware!»</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/workspace.js"></script>
+</body>
+</html>

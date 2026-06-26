@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Aware! - My Workspaces</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/workspaces.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="assets/img/logo.svg" alt="Be Aware! Logo" class="logo">
+            </a>
+            <button class="btn-icon">
+                <img src="assets/icons/user-icon.svg" alt="User Profile" class="user-icon">
+            </button>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        <h3 class="page-title">My workspaces</h3>
+        
+        <div class="workspaces-grid">
+            <div class="workspace-item">
+                <button class="workspace-card">
+                    <span class="workspace-placeholder">Photo</span>
+                </button>
+                <span class="workspace-name">Name of space</span>
+            </div>
+
+            <div class="workspace-item">
+                <button class="workspace-card btn-add-workspace" id="btn-open-ws-modal">
+                    <img src="assets/icons/plus-purple.svg" alt="Add Workspace" class="icon-plus">
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <img src="assets/img/logo.svg" alt="Be Aware! Logo" class="footer-logo">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="footer-socials">
+                <div class="social-icons"> 
+                    <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram"></a>
+                    <a href="#"><img src="assets/icons/facebook-footer.svg" alt="Facebook"></a>
+                </div>
+                <span class="copyright">© All rights reserved «Be Aware!»</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay hidden" id="ws-modal">
+        <div class="modal-content ws-modal-box">
+            <button class="btn-close" id="btn-close-ws-modal">
+                <img src="assets/icons/icon-close.svg" alt="Close">
+            </button>
+
+            <div id="ws-view-choose">
+                <div class="ws-action-buttons">
+                    <button class="btn btn-primary btn-wide" id="btn-nav-create">Create a Workspace</button>
+                    <button class="btn btn-outline btn-wide" id="btn-nav-join">Join a Workspace</button>
+                </div>
+            </div>
+
+            <div id="ws-view-create" class="hidden">
+                <h3 class="ws-modal-title">Create a Workspace</h3>
+                <form id="form-ws-create" class="auth-form">
+                    <div class="form-group">
+                        <label>Name of Workspace</label>
+                        <div class="input-with-icon">
+                            <input type="text" placeholder="Enter your name of workspace" class="ws-input">
+                            <img src="assets/icons/check-green.svg" class="input-success-icon hidden" alt="Valid">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-wide btn-ws-submit" disabled>Create a Workspace</button>
+                </form>
+            </div>
+
+            <div id="ws-view-join" class="hidden">
+                <h2 class="ws-modal-title">Join a Workspace</h2>
+                <form id="form-ws-join" class="auth-form">
+                    <div class="form-group">
+                        <label>Invite Code</label>
+                        <div class="input-with-icon">
+                            <input type="text" placeholder="Enter your invite code" class="ws-input">
+                            <img src="assets/icons/check-green.svg" class="input-success-icon hidden" alt="Valid">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-wide btn-ws-submit" disabled>Join a Workspace</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+    <script src="js/workspaces.js"></script>
+</body>
+</html>
