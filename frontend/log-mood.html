@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Aware! - Log Mental State</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/log-mood.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="assets/img/logo.svg" alt="Be Aware! Logo" class="logo">
+            </a>
+            <button class="btn-icon">
+                <img src="assets/icons/user-icon.svg" alt="User Profile" class="user-icon">
+            </button>
+        </div>
+    </header>
+
+    <main class="container page-main funnel-main">
+        <h3 id="funnel-title" class="funnel-title">Loging your mental state</h3>
+
+        <div id="step-1" class="funnel-step">
+            <h4 class="step-heading"><span class="step-badge">1</span> How are you feeling today?</h4>
+            
+            <form id="form-step-1" class="mood-selection-form">
+                <div class="options-grid grid-5">
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="terrible" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/mood-terrible.png" alt="Terrible">
+                            <span>Terrible</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="bad" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/mood-bad.png" alt="Bad">
+                            <span>Bad</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="okay" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/mood-okay.png" alt="Okay">
+                            <span>Okay</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="good" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/mood-good.png" alt="Good">
+                            <span>Good</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="awesome" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/mood-awesome.png" alt="Awesome">
+                            <span>Awesome</span>
+                        </div>
+                    </label>
+                </div>
+                <div class="funnel-actions center">
+                    <button type="button" class="btn btn-primary btn-next" id="btn-next-1" disabled>Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="step-2" class="funnel-step hidden">
+            <h4 class="step-heading"><span class="step-badge">2</span> What words best describe your state right now?</h4>
+            
+            <form id="form-step-2">
+                <div class="words-grid">
+                    <label class="word-pill"><input type="checkbox" name="words" value="focused" class="hidden-input"><span class="pill-text">Focused</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="calm" class="hidden-input"><span class="pill-text">Calm</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="inspired" class="hidden-input"><span class="pill-text">Inspired</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="energetic" class="hidden-input"><span class="pill-text">Energetic</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="productive" class="hidden-input"><span class="pill-text">Productive</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="anxious" class="hidden-input"><span class="pill-text">Anxious</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="burned_out" class="hidden-input"><span class="pill-text">Burned out</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="exhausted" class="hidden-input"><span class="pill-text">Exhausted</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="overwhelmed" class="hidden-input"><span class="pill-text">Overwhelmed</span></label>
+                    <label class="word-pill"><input type="checkbox" name="words" value="distracted" class="hidden-input"><span class="pill-text">Distracted</span></label>
+                </div>
+                <div class="funnel-actions">
+                    <button type="button" class="btn btn-outline btn-back" data-target="1">Back</button>
+                    <button type="button" class="btn btn-primary btn-next" id="btn-next-2" disabled>Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="step-3" class="funnel-step hidden">
+            <h4 class="step-heading"><span class="step-badge">3</span> What is having the biggest impact on you today?</h4>
+            
+            <form id="form-step-3">
+                <div class="options-grid grid-5">
+                    <label class="mood-option">
+                        <input type="radio" name="impact" value="team" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/factor-team.png" alt="Team">
+                            <span>Team &<br>Communication</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="impact" value="workload" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/factor-workload.png" alt="Workload">
+                            <span>Workload</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="impact" value="personal" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/factor-personal.png" alt="Personal">
+                            <span>Personal reasons</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="impact" value="external" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/factor-external.png" alt="External">
+                            <span>External factors</span>
+                        </div>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="impact" value="nothing" class="hidden-input">
+                        <div class="mood-card-visual">
+                            <img src="assets/img/factor-nothing.png" alt="Nothing">
+                            <span>Nothing specific</span>
+                        </div>
+                    </label>
+                </div>
+                <div class="funnel-actions">
+                    <button type="button" class="btn btn-outline btn-back" data-target="2">Back</button>
+                    <button type="button" class="btn btn-primary btn-next" id="btn-next-3" disabled>Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="step-4" class="funnel-step hidden">
+            <h4 class="step-heading"><span class="step-badge">4</span> Anything else you'd like to add?</h4>
+            
+            <form id="form-step-4" class="thoughts-form-wrapper">
+                <div class="thoughts-content">
+                    <div class="form-group">
+                        <label>Your thoughts</label>
+                        <textarea class="ws-textarea" placeholder="Type your thoughts here (optional)"></textarea>
+                    </div>
+                    <div class="thoughts-graphic">
+                        <img src="assets/img/graphic-arrow-monster.png" alt="Graphic">
+                    </div>
+                </div>
+                <div class="funnel-actions center">
+                    <button type="button" class="btn btn-primary btn-submit-funnel" id="btn-submit-final">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="step-5" class="funnel-step hidden">
+            <div class="success-layout">
+                <div class="success-text">
+                    <h3 class="ws-heading">Thank you for sharing. Your<br>entry has been safely saved.<br>See you tomorrow!</h3>
+                    <a href="workspace.html" class="btn btn-primary">Back to Workspace</a>
+                </div>
+                <div class="success-graphic">
+                    <img src="assets/img/success-monsters.png" alt="Success">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <img src="assets/img/logo.svg" alt="Be Aware! Logo" class="footer-logo">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="footer-socials">
+                <div class="social-icons"> 
+                    <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram"></a>
+                    <a href="#"><img src="assets/icons/facebook-footer.svg" alt="Facebook"></a>
+                </div>
+                <span class="copyright">© All rights reserved «Be Aware!»</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/log-mood.js"></script>
+</body>
+</html>

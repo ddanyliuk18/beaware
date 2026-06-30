@@ -1,0 +1,217 @@
+/* =========================================
+   LOG MOOD FUNNEL LAYOUT
+   ========================================= */
+
+.funnel-main {
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    flex: 1; 
+}
+
+.funnel-title {
+    margin-bottom: 20px;
+}
+
+.step-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: var(--clr-darkest);
+}
+
+.step-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--clr-light-purple);
+    color: var(--clr-primary);
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* --- Спільні стилі для вибору --- */
+.hidden-input {
+    display: none; /* Ховаємо стандартні кружечки і квадратики */
+}
+
+/* --- КРОК 1 та 3 (Картки з картинками) --- */
+.options-grid {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.mood-option {
+    cursor: pointer;
+}
+
+.mood-card-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 16px;
+    border-radius: 24px;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.mood-card-visual img {
+    height: 120px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.mood-card-visual span {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--clr-darkest);
+    text-align: center;
+}
+
+/* Ефект наведення */
+.mood-option:hover .mood-card-visual {
+    background-color: var(--clr-light-purple);
+}
+
+.mood-option:hover .mood-card-visual img {
+    transform: scale(1.05);
+}
+
+/* Ефект ВИДІЛЕННЯ (Магія CSS) */
+.hidden-input:checked + .mood-card-visual {
+    background-color: var(--clr-light-purple);
+    border-color: var(--clr-primary); /* З'являється фіолетова рамочка */
+}
+
+/* --- КРОК 2 (Слова-пігулки) --- */
+.words-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 60px;
+    max-width: 900px;
+}
+
+.word-pill {
+    cursor: pointer;
+}
+
+.pill-text {
+    display: inline-block;
+    padding: 20px 40px;
+    background-color: var(--clr-white);
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--clr-darkest);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.word-pill:hover .pill-text {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Ефект ВИДІЛЕННЯ слова */
+.hidden-input:checked + .pill-text {
+    background-color: var(--clr-light-purple);
+    border-color: var(--clr-primary);
+    color: var(--clr-primary);
+}
+
+/* --- КРОК 4 (Текстове поле) --- */
+.thoughts-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.ws-textarea {
+    width: 100%;
+    height: 200px;
+    padding: 20px;
+    border: none;
+    border-radius: 16px;
+    background-color: var(--clr-white);
+    font-family: var(--font-primary);
+    font-size: 16px;
+    resize: none; /* Забороняємо розтягувати */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.ws-textarea:focus {
+    outline: 2px solid var(--clr-primary);
+}
+
+.thoughts-graphic {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.thoughts-graphic img {
+    max-width: 100%;
+}
+
+/* --- КРОК 5 (Успіх) --- */
+.success-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 0px;
+}
+
+.success-text .ws-heading {
+    margin-bottom: 40px;
+}
+
+.success-graphic img {
+    max-width: 70%;
+}
+
+/* --- Кнопки Навігації --- */
+.funnel-actions {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.funnel-actions.center {
+    justify-content: center;
+}
+
+.funnel-actions .btn {
+    min-width: 200px;
+}
+
+/* --- АДАПТИВНІСТЬ --- */
+@media (max-width: 992px) {
+    .grid-5 { grid-template-columns: repeat(3, 1fr); }
+    .thoughts-content, .success-layout { grid-template-columns: 1fr; text-align: center; }
+    .thoughts-graphic { justify-content: center; }
+}
+
+@media (max-width: 768px) {
+    .funnel-title { font-size: 32px; }
+    .step-heading { font-size: 24px; }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    .mood-card-visual img { height: 80px; }
+    .pill-text { padding: 16px 24px; font-size: 16px; }
+    .funnel-actions { flex-direction: column; }
+    .funnel-actions .btn { width: 100%; }
+}
