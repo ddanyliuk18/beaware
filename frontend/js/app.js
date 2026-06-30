@@ -77,40 +77,105 @@ document.addEventListener('DOMContentLoaded', () => {
             button.setAttribute('disabled', 'true');
         }
     }
+    const API = 'http://localhost:3000/api';
+    const signupError = document.getElementById('signup-error');
+    const signinError = document.getElementById('signin-error');
+
+    // Check if user is already logged in
+    if (localStorage.getItem('token')) {
+        window.location.href = 'workspaces.html';
+        return;
+    }
 
     if (formSignUp) {
         const inputsSignUp = formSignUp.querySelectorAll('input');
         const btnSubmitSignUp = formSignUp.querySelector('.btn-submit');
+        const emailInput = formSignUp.querySelector('input[type="email"]');
+        const passwordInput = formSignUp.querySelector('input[type="password"]');
         
         inputsSignUp.forEach(input => {
             input.addEventListener('input', () => checkInputs(inputsSignUp, btnSubmitSignUp));
         });
 
-        formSignUp.addEventListener('submit', (e) => {
+        formSignUp.addEventListener('submit', async (e) => {
             e.preventDefault(); 
-            // TODO: Add backend API call here
-            console.log('Sign Up data collected.');
-            closeAuthModal();
-            formSignUp.reset();
-            checkInputs(inputsSignUp, btnSubmitSignUp); 
+            signupError?.classList.add('hidden');
+
+            try {
+                const res = await fetch(`${API}/auth/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: emailInput.value.trim(),
+                        password: passwordInput.value
+                    })
+                });
+                
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error?.message || 'Failed to sign up');
+                }
+
+                console.log('Sign Up successful');
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userEmail', data.user.email);
+                closeAuthModal();
+                formSignUp.reset();
+                checkInputs(inputsSignUp, btnSubmitSignUp);
+                window.location.href = 'workspaces.html';
+            } catch (err) {
+                console.error(err);
+                if (signupError) {
+                    signupError.textContent = err.message;
+                    signupError.classList.remove('hidden');
+                }
+            }
         });
     }
 
     if (formSignIn) {
         const inputsSignIn = formSignIn.querySelectorAll('input');
         const btnSubmitSignIn = formSignIn.querySelector('.btn-submit');
+        const emailInput = formSignIn.querySelector('input[type="email"]');
+        const passwordInput = formSignIn.querySelector('input[type="password"]');
         
         inputsSignIn.forEach(input => {
             input.addEventListener('input', () => checkInputs(inputsSignIn, btnSubmitSignIn));
         });
 
-        formSignIn.addEventListener('submit', (e) => {
+        formSignIn.addEventListener('submit', async (e) => {
             e.preventDefault();
-            // TODO: Add backend API call here
-            console.log('Sign In data collected.');
-            closeAuthModal();
-            formSignIn.reset();
-            checkInputs(inputsSignIn, btnSubmitSignIn);
+            signinError?.classList.add('hidden');
+
+            try {
+                const res = await fetch(`${API}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: emailInput.value.trim(),
+                        password: passwordInput.value
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error?.message || 'Failed to sign in');
+                }
+
+                console.log('Sign In successful');
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userEmail', data.user.email);
+                closeAuthModal();
+                formSignIn.reset();
+                checkInputs(inputsSignIn, btnSubmitSignIn);
+                window.location.href = 'workspaces.html';
+            } catch (err) {
+                console.error(err);
+                if (signinError) {
+                    signinError.textContent = err.message;
+                    signinError.classList.remove('hidden');
+                }
+            }
         });
     }
 

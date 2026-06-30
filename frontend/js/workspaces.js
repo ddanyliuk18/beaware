@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const API = 'http://localhost:3000/api';
+    const token = localStorage.getItem('token');
+    
+    if (!token) {
+        window.location.href = 'index.html';
+        return;
+    }
 
     // --- ELEMENTS ---
     const modal = document.getElementById('ws-modal');
@@ -73,19 +80,115 @@ document.addEventListener('DOMContentLoaded', () => {
     setupValidation(formCreate);
     setupValidation(formJoin);
 
+    // --- WORKSPACES GRID POPULATION ---
+    const grid = document.querySelector('.workspaces-grid');
+
+    async function loadWorkspaces() {
+        try {
+            const res = await fetch(`${API}/workspaces`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!res.ok) throw new Error('Failed to load workspaces');
+            const list = await res.json();
+
+            // Clear all items except the one containing the add button
+            const items = Array.from(grid.querySelectorAll('.workspace-item'));
+            items.forEach(item => {
+                if (!item.querySelector('#btn-open-ws-modal')) {
+                    item.remove();
+                }
+            });
+
+            const addButtonContainer = grid.querySelector('.workspace-item:has(#btn-open-ws-modal)') || grid.lastElementChild;
+
+            list.forEach(ws => {
+                const wsItem = document.createElement('div');
+                wsItem.className = 'workspace-item';
+
+                const initials = ws.name ? ws.name.split(/\s+/).map(n => n[0]).join('').slice(0, 2).toUpperCase() : 'WS';
+
+                wsItem.innerHTML = `
+                    <button class="workspace-card" data-id="${ws.id}" data-role="${ws.role}">
+                        <span class="workspace-placeholder">${initials}</span>
+                    </button>
+                    <span class="workspace-name">${ws.name}</span>
+                `;
+
+                // Add click listener to card
+                wsItem.querySelector('.workspace-card').addEventListener('click', () => {
+                    localStorage.setItem('currentWorkspaceId', ws.id);
+                    localStorage.setItem('workspaceRole', ws.role);
+                    window.location.href = 'workspace.html';
+                });
+
+                grid.insertBefore(wsItem, addButtonContainer);
+            });
+        } catch (err) {
+            console.error('Error loading workspaces:', err);
+        }
+    }
+
+    // Load initial list
+    loadWorkspaces();
+
     // --- FORM SUBMISSION ---
-    const handleAction = (e) => {
+    formCreate.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const input = formCreate.querySelector('.ws-input');
+        const name = input.value.trim();
 
-        // TODO (Backend):
-        // Determine which form was submitted (Create or Join),
-        // send the corresponding API request,
-        // handle success/error responses,
-        // and redirect to the workspace page only after a successful response.
+        try {
+            const res = await fetch(`${API}/workspaces`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ name })
+            });
 
-        window.location.href = 'workspace.html';
-    };
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.error?.message || 'Failed to create workspace');
+            }
 
-    formCreate.addEventListener('submit', handleAction);
-    formJoin.addEventListener('submit', handleAction);
+            localStorage.setItem('currentWorkspaceId', data.id);
+            localStorage.setItem('workspaceRole', 'owner');
+            closeModal();
+            window.location.href = 'workspace.html';
+        } catch (err) {
+            console.error(err);
+            alert(err.message);
+        }
+    });
+
+    formJoin.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = formJoin.querySelector('.ws-input');
+        const inviteCode = input.value.trim();
+
+        try {
+            const res = await fetch(`${API}/workspaces/join`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ invite_code: inviteCode })
+            });
+
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.error?.message || 'Failed to join workspace');
+            }
+
+            localStorage.setItem('currentWorkspaceId', data.id);
+            localStorage.setItem('workspaceRole', 'member');
+            closeModal();
+            window.location.href = 'workspace.html';
+        } catch (err) {
+            console.error(err);
+            alert(err.message);
+        }
+    });
 });

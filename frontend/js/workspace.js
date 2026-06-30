@@ -1,23 +1,61 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const API = 'http://localhost:3000/api';
+    const token = localStorage.getItem('token');
+    const workspaceId = localStorage.getItem('currentWorkspaceId');
+
+    if (!token) {
+        window.location.href = 'index.html';
+        return;
+    }
+    if (!workspaceId) {
+        window.location.href = 'workspaces.html';
+        return;
+    }
+
     // Get page elements
     const viewManager = document.getElementById('view-manager');
     const viewMember = document.getElementById('view-member');
     const btnCopyLink = document.getElementById('btn-copy-link');
     const inviteInput = document.getElementById('invite-link-input');
 
-    // 1. Get the user's role from localStorage
-    const userRole = localStorage.getItem('workspaceRole') || 'manager';
+    // Load workspace details from API
+    async function loadWorkspaceDetails() {
+        try {
+            const res = await fetch(`${API}/workspaces/${workspaceId}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!res.ok) {
+                throw new Error('Failed to load workspace details');
+            }
+            const ws = await res.json();
 
-    // 2. Toggle the active view based on the user's role
-    if (userRole === 'manager') {
-        viewManager.classList.add('active');
-        viewMember.classList.remove('active');
-    } else if (userRole === 'member') {
-        viewManager.classList.remove('active');
-        viewMember.classList.add('active');
+            // Toggle the active view based on user role from API
+            const role = ws.role; // 'owner', 'admin', 'member'
+
+            if (role === 'owner' || role === 'admin') {
+                viewManager.classList.add('active');
+                viewMember.classList.remove('active');
+                if (inviteInput) {
+                    inviteInput.value = ws.invite_code;
+                }
+            } else {
+                viewManager.classList.remove('active');
+                viewMember.classList.add('active');
+                const memberHeading = viewMember.querySelector('.ws-heading');
+                if (memberHeading) {
+                    memberHeading.innerHTML = `You've joined <br>${ws.name}`;
+                }
+            }
+        } catch (err) {
+            console.error('Error loading workspace:', err);
+            alert(err.message);
+            window.location.href = 'workspaces.html';
+        }
     }
 
-    // 3. Copy the invite link to the clipboard
+    loadWorkspaceDetails();
+
+    // Copy the invite link/code to the clipboard
     if (btnCopyLink && inviteInput) {
         btnCopyLink.addEventListener('click', () => {
             // Select the input text

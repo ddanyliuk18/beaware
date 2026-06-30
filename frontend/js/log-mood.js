@@ -1,4 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const API = 'http://localhost:3000/api';
+    const token = localStorage.getItem('token');
+    const workspaceId = localStorage.getItem('currentWorkspaceId');
+
+    if (!token) {
+        window.location.href = 'index.html';
+        return;
+    }
+    if (!workspaceId) {
+        window.location.href = 'workspaces.html';
+        return;
+    }
 
     // --- FUNCTION TO NAVIGATE BETWEEN FUNNEL STEPS ---
     const goToStep = (stepNumber) => {
@@ -23,6 +35,16 @@ document.addEventListener('DOMContentLoaded', () => {
         // Scroll to the top of the page
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
+
+    // --- BIND BACK BUTTONS ---
+    document.querySelectorAll('.btn-back').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const targetStep = e.currentTarget.getAttribute('data-target');
+            if (targetStep) {
+                goToStep(parseInt(targetStep, 10));
+            }
+        });
+    });
 
     // --- STEP VALIDATION & NAVIGATION ---
 
@@ -75,16 +97,44 @@ document.addEventListener('DOMContentLoaded', () => {
     // Step 4 (Final submission)
     const btnSubmitFinal = document.getElementById('btn-submit-final');
 
-    btnSubmitFinal.addEventListener('click', () => {
-        // TODO (Backend):
-        // Collect the selected values from all four forms,
-        // send them to the backend API,
-        // and navigate to Step 5 only after a successful response.
+    btnSubmitFinal.addEventListener('click', async () => {
+        const moodVal = form1.querySelector('input[name="mood"]:checked')?.value;
+        const wordsVal = Array.from(form2.querySelectorAll('input[name="words"]:checked')).map(cb => cb.value);
+        const impactVal = form3.querySelector('input[name="impact"]:checked')?.value;
+
+        if (!moodVal || !wordsVal.length || !impactVal) {
+            alert('Please make sure you have selected all required fields in the previous steps.');
+            return;
+        }
 
         console.log('Data saved, sending to the server...');
 
-        // Display the success screen
-        goToStep(5);
+        try {
+            const res = await fetch(`${API}/moods`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    workspace_id: workspaceId,
+                    mood: moodVal,
+                    words: wordsVal,
+                    impact: impactVal
+                })
+            });
+
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.error?.message || 'Failed to save mood log');
+            }
+
+            // Display the success screen
+            goToStep(5);
+        } catch (err) {
+            console.error(err);
+            alert(err.message);
+        }
     });
 
 });
